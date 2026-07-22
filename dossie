@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê de Acumulação · Altcoins</title>
+
+<!-- ============================================================= -->
+<!--  >>> EDITE TUDO AQUI <<<                                       -->
+<!--  Este é o único lugar que você precisa mexer.                  -->
+<!--  Troque os textos e números. O resto se monta sozinho.        -->
+<!-- ============================================================= -->
+<script>
+const REPORT = {
+  eyebrow:   "DOSSIÊ ON-CHAIN · ACUMULAÇÃO EM BAIXA",
+  titulo:    "Comprando o medo.",          // chamada principal
+  subtitulo: "Acumulação de altcoins durante fase de correção/reversão.",
+  autor:     "Thiago $ardinha / @otiosardinha",
+  data:      "Junho · 2026",
+  // Tese de mercado: um item = um parágrafo. Adicione/remova itens à vontade.
+  tese_mercado: [
+    "Um dos maiores obstáculos para capturar grandes lucros no mercado cripto está na capacidade de compreender o ciclo e agir justamente quando o mercado está em baixa.",
+    "Minha decisão, reconhecendo os riscos envolvidos, é simples: realizar compras escalonadas e manter uma carteira concentrada em 8 ativos por um período estimado de 18 meses.",
+    "Comprar bons ativos com descontos relevantes, em alguns casos próximos de 80%, me parece uma estratégia mais racional do que esperar o mercado voltar a subir para então aceitar pagar preços mais altos.",
+  ],
+};
+
+// Uma entrada por moeda. Edite tese, entrada, alocação (%), retorno (%) e horizonte.
+const POSITIONS = [
+  {
+    ticker: "AAVE", nome: "Aave", cor: "#B6509E",
+    tese: "Maior protocolo na rede Ethereum (Defillama). Estreita relação com USA. Baixo supply.",
+    entrada: "$50,00 – $70,00",      // zona ou preço de entrada
+    alocacao: 20,                  // % do portfólio
+    retorno: 1100,                  // retorno esperado em % , calcula sozinho em "x"
+    horizonte: "Ciclo 2027–28",
+    narrativa: "Privacidade • Made in USA ",
+    conviccao: 4,                  // 1 a 5
+    logo: "aave"
+  },
+  {
+    ticker: "HBAR", nome: "Hedera", cor: "#C9D1D9",
+    tese: "Tokenização Real State. Made in USA. Alto valor especulativo",
+    entrada: "< $0,06",
+    alocacao: 20,
+    retorno: 600,
+    horizonte: "Ciclo 2027–28",
+    narrativa: "Privacidade • Made in USA ",
+    conviccao: 4,
+    logo: "hedera-hashgraph"
+  },
+  {
+    ticker: "ONDO", nome: "Ondo", cor: "#5C6BFF",
+    tese: "Entre os 10 maiores do setor DeFi. Tokenização real state",
+    entrada: "< $0,16",
+    alocacao: 12,
+    retorno: 900,
+    horizonte: "Ciclo 2027–28",
+    narrativa: "Real State • Made in USA ",
+    conviccao: 3,
+    logo: "ondo"
+  },
+  {
+    ticker: "AXS", nome: "Axie Infinity", cor: "#3A86FF",
+    tese: "Terceiro maior no setor game. Projeto consolidado desde 2020. Hard-Rally 2025.",
+    entrada: "< $1,0",
+    alocacao: 13,
+    retorno: 800,
+    horizonte: "Ciclo 2027–28",
+    narrativa: "GameFi ",
+    conviccao: 3,
+    logo: "axie-infinity"
+  },
+  {
+    ticker: "ZEC", nome: "Zcash", cor: "#F4B728",
+    tese: "Maior no setor privacidade. GrayScale (institucional). Hard-Rally 2025.",
+    entrada: "DCA constante com teto em $700",
+    alocacao: 25,
+    retorno: 1200,
+    horizonte: "Longo prazo 2027-30",
+    narrativa: "Privacidade • Made in USA ",
+    conviccao: 4,
+    logo: "zcash"
+  },
+  {
+    ticker: "IO", nome: "io.net", cor: "#FF8A2B",
+    tese: "Projeto novo com valor especulativo e de utilidade crescente. Narrativa IA.",
+    entrada: "$0,00 – $0,00",
+    alocacao: 10,
+    retorno: 650,
+    horizonte: "Ciclo 2027–28",
+    narrativa: "IA • Made in USA ",
+    conviccao: 3,
+    logo: "io"
+  },
+];
+</script>
+<!-- ============================================================= -->
+<!--  Fim da área de edição. Daqui pra baixo é só motor + estilo.   -->
+<!-- ============================================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:        #0C0A07;
+    --bg-soft:   #131009;
+    --surface:   #18130C;
+    --surface-2: #1F1810;
+    --line:      rgba(255,150,40,.14);
+    --line-soft: rgba(255,255,255,.07);
+    --orange:    #FF6A00;
+    --orange-br: #FF9036;
+    --orange-dk: #C24400;
+    --text:      #F6EEE2;
+    --muted:     #9A8E7C;
+    --muted-2:   #6E6456;
+    --green:     #3FD68B;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--orange); color:#120a02; }
+
+  .wrap{ width:min(1120px, 92vw); margin-inline:auto; }
+
+  /* ---------- atmosphere ---------- */
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+    opacity:.5;
+  }
+  .glow{
+    position:fixed; z-index:0; pointer-events:none;
+    width:60vw; height:60vw; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,106,0,.16), transparent 65%);
+    top:-25vw; left:50%; transform:translateX(-50%); filter:blur(20px);
+  }
+  main{ position:relative; z-index:1; }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 0; border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+    color:var(--muted);
+  }
+  .topbar .brand{ display:flex; align-items:center; gap:10px; color:var(--text); }
+  .dot{ width:9px; height:9px; border-radius:50%; background:var(--orange);
+        box-shadow:0 0 14px 2px var(--orange); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:88px 0 64px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--orange-br);
+    display:inline-flex; align-items:center; gap:12px; margin-bottom:30px;
+  }
+  .eyebrow::before{ content:""; width:34px; height:1px; background:var(--orange); }
+  .hero h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(46px, 9vw, 104px); line-height:.95;
+    letter-spacing:-.03em; max-width:14ch;
+  }
+  .hero h1 .accent{ color:var(--orange); }
+  .hero .sub{
+    margin-top:26px; max-width:46ch; font-size:clamp(16px,2.1vw,19px);
+    color:var(--muted);
+  }
+  .meta{
+    margin-top:34px; display:flex; gap:28px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:12.5px; color:var(--muted-2);
+  }
+  .meta b{ color:var(--text); font-weight:500; }
+
+  /* ---------- stat strip ---------- */
+  .stats{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    margin-top:56px; background:var(--surface);
+  }
+  .stat{ padding:30px 28px; border-right:1px solid var(--line); }
+  .stat:last-child{ border-right:none; }
+  .stat .k{ font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+            text-transform:uppercase; color:var(--muted); }
+  .stat .v{ font-family:var(--display); font-weight:700;
+            font-size:clamp(34px,5vw,52px); line-height:1; margin-top:14px;
+            letter-spacing:-.02em; }
+  .stat .v small{ font-size:.5em; color:var(--muted); font-weight:500; }
+  .stat.hl .v{ color:var(--orange); }
+  .stat.up .v{ color:var(--green); }
+
+  /* ---------- section heading ---------- */
+  section{ padding:74px 0; }
+  .shead{ display:flex; align-items:baseline; gap:16px; margin-bottom:38px; }
+  .shead .num{ font-family:var(--mono); font-size:13px; color:var(--orange);
+               letter-spacing:.1em; }
+  .shead h2{ font-family:var(--display); font-weight:600;
+             font-size:clamp(26px,4vw,38px); letter-spacing:-.02em; }
+  .shead .rule{ flex:1; height:1px; background:var(--line); align-self:center; }
+
+  /* ---------- market thesis ---------- */
+  .thesis{
+    background:var(--surface); border:1px solid var(--line);
+    border-left:3px solid var(--orange); border-radius:14px;
+    padding:34px 36px; font-size:clamp(16px,2vw,18.5px); color:#e8ddca;
+    max-width:74ch;
+  }
+  .thesis p + p{ margin-top:16px; }
+
+  /* ---------- allocation ---------- */
+  .alloc{ display:grid; grid-template-columns:300px 1fr; gap:54px; align-items:center; }
+  .donut-wrap{ display:flex; justify-content:center; }
+  .donut{
+    width:260px; height:260px; border-radius:50%; position:relative;
+    -webkit-mask:radial-gradient(transparent 56%, #000 57%);
+            mask:radial-gradient(transparent 56%, #000 57%);
+  }
+  .donut::after{ content:""; }
+  .donut-center{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    pointer-events:none;
+  }
+  .donut-center .lab{ font-family:var(--mono); font-size:10.5px; letter-spacing:.18em;
+                      text-transform:uppercase; color:var(--muted); }
+  .donut-center .big{ font-family:var(--display); font-weight:700; font-size:34px;
+                      color:var(--orange); line-height:1; margin-top:4px; }
+  .legend{ display:flex; flex-direction:column; gap:2px; }
+  .legrow{
+    display:grid; grid-template-columns:14px 1fr auto auto; gap:14px; align-items:center;
+    padding:13px 4px; border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono); font-size:14px;
+  }
+  .legrow:last-child{ border-bottom:none; }
+  .swatch{ width:12px; height:12px; border-radius:3px; }
+  .legrow .nm{ color:var(--text); }
+  .legrow .pc{ color:var(--orange-br); font-weight:700; }
+  .legrow .bar{ grid-column:2 / -1; height:3px; border-radius:2px;
+                background:var(--line-soft); overflow:hidden; margin-top:-2px; }
+  .legrow .bar > i{ display:block; height:100%; border-radius:2px; }
+
+  /* ---------- position cards ---------- */
+  .cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .card{
+    position:relative; background:var(--surface);
+    border:1px solid var(--line); border-radius:18px; padding:28px;
+    overflow:hidden; transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s;
+  }
+  .card::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:3px;
+    background:linear-gradient(90deg, var(--cor), transparent);
+    opacity:.85;
+  }
+  .card:hover{ transform:translateY(-5px); border-color:rgba(255,150,40,.4); }
+  .card-top{ display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+  .badge{
+    width:54px; height:54px; border-radius:14px; flex:none; position:relative;
+    display:grid; place-items:center;
+    background:color-mix(in srgb, var(--cor) 16%, var(--surface));
+    border:1px solid color-mix(in srgb, var(--cor) 38%, transparent);
+    box-shadow:0 0 22px -6px var(--cor);
+  }
+  .badge .mono-ic{ font-family:var(--display); font-weight:700; font-size:17px;
+                   color:var(--cor); letter-spacing:-.02em; }
+  .badge img{ position:absolute; inset:9px; width:36px; height:36px; object-fit:contain; }
+  .card-top .id .tk{ font-family:var(--display); font-weight:700; font-size:22px;
+                     letter-spacing:-.01em; }
+  .card-top .id .nm{ font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .horizon{ margin-left:auto; font-family:var(--mono); font-size:10.5px;
+            letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+            border:1px solid var(--line); border-radius:999px; padding:6px 11px; }
+  .card .tese{ color:#ddd2bf; font-size:15px; min-height:48px; }
+
+  .datarows{ margin-top:22px; border-top:1px solid var(--line-soft); }
+  .drow{ display:flex; justify-content:space-between; align-items:center;
+         padding:11px 0; border-bottom:1px solid var(--line-soft);
+         font-family:var(--mono); font-size:13.5px; }
+  .drow .k{ color:var(--muted); letter-spacing:.04em; }
+  .drow .v{ color:var(--text); font-weight:500; }
+  .drow .v.ret{ color:var(--green); font-weight:700; }
+  .drow .v.alc{ color:var(--orange-br); font-weight:700; }
+
+  .conv{ display:flex; align-items:center; gap:9px; margin-top:18px;
+         font-family:var(--mono); font-size:11px; letter-spacing:.1em;
+         text-transform:uppercase; color:var(--muted); }
+  .pips{ display:flex; gap:5px; }
+  .pip{ width:22px; height:5px; border-radius:3px; background:var(--line-soft); }
+  .pip.on{ background:var(--orange); box-shadow:0 0 8px -1px var(--orange); }
+
+  .tag-proj{ display:inline-block; font-family:var(--mono); font-size:9.5px;
+             letter-spacing:.1em; text-transform:uppercase; color:var(--orange-dk);
+             border:1px solid var(--orange-dk); border-radius:4px;
+             padding:1px 5px; margin-left:7px; vertical-align:middle; }
+
+  /* ---------- footer ---------- */
+  footer{ border-top:1px solid var(--line); padding:54px 0 70px; margin-top:30px; }
+  .disclaimer{ font-family:var(--mono); font-size:12px; line-height:1.8;
+               color:var(--muted-2); max-width:78ch; }
+  .disclaimer b{ color:var(--muted); }
+  .sig{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;
+        margin-top:30px; font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .sig .name{ color:var(--text); }
+
+  /* ---------- reveal ---------- */
+  .rv{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .rv.in{ opacity:1; transform:none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    .stats{ grid-template-columns:1fr; }
+    .stat{ border-right:none; border-bottom:1px solid var(--line); }
+    .stat:last-child{ border-bottom:none; }
+    .alloc{ grid-template-columns:1fr; gap:36px; }
+    .cards{ grid-template-columns:1fr; }
+    .hero{ padding:60px 0 48px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; }
+    .rv{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+
+  <main class="wrap">
+    <!-- top bar -->
+    <div class="topbar">
+      <span class="brand"><span class="dot"></span> ALT/DOSSIER</span>
+      <span id="tb-date"></span>
+    </div>
+
+    <!-- hero -->
+    <header class="hero">
+      <span class="eyebrow" id="h-eyebrow"></span>
+      <h1 id="h-title"></h1>
+      <p class="sub" id="h-sub"></p>
+      <div class="meta">
+        <span>AUTOR · <b id="h-autor"></b></span>
+        <span>PERÍODO · <b id="h-data"></b></span>
+        <span>POSIÇÕES · <b id="h-count"></b></span>
+      </div>
+
+      <div class="stats rv">
+        <div class="stat hl">
+          <div class="k">Capital alocado</div>
+          <div class="v" id="s-alloc"></div>
+        </div>
+        <div class="stat up">
+          <div class="k">Retorno médio esperado <span class="tag-proj">projeção</span></div>
+          <div class="v" id="s-ret"></div>
+        </div>
+        <div class="stat">
+          <div class="k">Maior aposta</div>
+          <div class="v" id="s-assets"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- market thesis -->
+    <section class="rv">
+      <div class="shead">
+        <span class="num">01</span><h2>Tese de mercado</h2><span class="rule"></span>
+      </div>
+      <div class="thesis" id="thesis"></div>
+    </section>
+
+    <!-- allocation -->
+    <section class="rv">
+      <div class="shead">
+        <span class="num">02</span><h2>Alocação da carteira</h2><span class="rule"></span>
+      </div>
+      <div class="alloc">
+        <div class="donut-wrap">
+          <div class="donut" id="donut">
+            <div class="donut-center">
+              <span class="lab">Posições</span>
+              <span class="big" id="donut-n"></span>
+            </div>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+
+    <!-- positions -->
+    <section class="rv">
+      <div class="shead">
+        <span class="num">03</span><h2>Posições</h2><span class="rule"></span>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+      <p class="disclaimer">
+        <b>AVISO.</b> Este documento é um registro pessoal de tese e não constitui
+        recomendação de investimento, consultoria ou oferta. Os retornos exibidos são
+        <b>projeções do próprio autor</b> e podem não se concretizar — altcoins são ativos
+        de altíssima volatilidade e risco de perda total. Faça sua própria pesquisa (DYOR).
+      </p>
+      <div class="sig">
+        <span class="name" id="f-autor"></span>
+        <span id="f-data"></span>
+      </div>
+    </footer>
+  </main>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const fmtPct = n => (n>0?"+":"") + n + "%";
+  const toX = n => (Math.round(n/100*10)/10).toString().replace('.',',') + 'x';
+
+  // ---- hero / meta ----
+  $("#tb-date").textContent  = REPORT.data;
+  $("#h-eyebrow").textContent= REPORT.eyebrow;
+  $("#h-sub").textContent    = REPORT.subtitulo;
+  $("#h-autor").textContent  = REPORT.autor;
+  $("#h-data").textContent   = REPORT.data;
+  $("#f-autor").textContent  = REPORT.autor;
+  $("#f-data").textContent   = REPORT.data;
+  // tese: aceita array (parágrafos) ou string única
+  $("#thesis").innerHTML = Array.isArray(REPORT.tese_mercado)
+    ? REPORT.tese_mercado.map(p => `<p>${p}</p>`).join("")
+    : `<p>${REPORT.tese_mercado}</p>`;
+  $("#h-count").textContent  = String(POSITIONS.length).padStart(2,"0");
+
+  // title with orange last word
+  const words = REPORT.titulo.trim().split(" ");
+  const last = words.pop();
+  $("#h-title").innerHTML = words.join(" ") +
+    (words.length?" ":"") + '<span class="accent">'+last+'</span>';
+
+  // ---- stats ----
+  const totalAlloc = POSITIONS.reduce((s,p)=>s+(+p.alocacao||0),0);
+  const wRet = POSITIONS.reduce((s,p)=>s+(+p.retorno||0)*(+p.alocacao||0),0) / (totalAlloc||1);
+  const topPos = POSITIONS.reduce((a,b)=> (+b.retorno||0)>(+a.retorno||0)?b:a, POSITIONS[0]);
+  $("#s-alloc").innerHTML  = Math.round(totalAlloc) + '<small>% capital</small>';
+  $("#s-ret").innerHTML = fmtPct(Math.round(wRet)) + " · " + toX(Math.round(wRet));
+  $("#s-assets").innerHTML = topPos.ticker + " · " + toX(+topPos.retorno||0);
+  $("#donut-n").textContent  = POSITIONS.length;
+
+  // ---- donut (conic-gradient) ----
+  let acc=0; const stops=[];
+  POSITIONS.forEach(p=>{
+    const frac=(+p.alocacao||0)/(totalAlloc||1)*100;
+    stops.push(`${p.cor} ${acc}% ${acc+frac}%`);
+    acc+=frac;
+  });
+  $("#donut").style.background = `conic-gradient(${stops.join(",")})`;
+
+  // ---- legend ----
+  const legend=$("#legend");
+  POSITIONS.forEach(p=>{
+    const pct=Math.round((+p.alocacao||0)/(totalAlloc||1)*100);
+    const row=document.createElement("div"); row.className="legrow";
+    row.innerHTML=`
+      <span class="swatch" style="background:${p.cor}"></span>
+      <span class="nm">${p.ticker} · ${p.nome}</span>
+      <span></span>
+      <span class="pc">${pct}%</span>
+      <span class="bar"><i style="width:${pct}%;background:${p.cor}"></i></span>`;
+    legend.appendChild(row);
+  });
+
+  // ---- cards ----
+  const cards=$("#cards");
+  POSITIONS.forEach(p=>{
+    const pct=Math.round((+p.alocacao||0)/(totalAlloc||1)*100);
+    const conv=Math.max(0,Math.min(5,+p.conviccao||0));
+    let pips=""; for(let i=1;i<=5;i++) pips+=`<span class="pip ${i<=conv?'on':''}"></span>`;
+    const logoURL = `https://cdn.jsdelivr.net/gh/simplr-sh/coin-logos/images/${(p.logo||p.ticker).toLowerCase()}/large.png`;
+    const c=document.createElement("article");
+    c.className="card"; c.style.setProperty("--cor",p.cor);
+    c.innerHTML=`
+      <div class="card-top">
+        <div class="badge">
+          <span class="mono-ic">${p.ticker}</span>
+          <img src="${logoURL}" alt="" onload="this.previousElementSibling.style.opacity=0"
+               onerror="this.remove()">
+        </div>
+        <div class="id">
+          <div class="tk">${p.ticker}</div>
+          <div class="nm">${p.nome}</div>
+        </div>
+        <span class="horizon">${p.narrativa||""}</span>
+      </div>
+      <p class="tese">${p.tese||""}</p>
+      <div class="datarows">
+        <div class="drow"><span class="k">Zona de entrada</span><span class="v">${p.entrada||"—"}</span></div>
+        <div class="drow"><span class="k">Horizonte</span><span class="v">${p.horizonte||"—"}</span></div>
+        <div class="drow"><span class="k">Alocação</span><span class="v alc">${pct}%</span></div>
+        <div class="drow"><span class="k">Retorno esperado</span><span class="v ret">${fmtPct(+p.retorno||0)} · ${toX(+p.retorno||0)}</span></div>
+      </div>
+      <div class="conv"><span>Convicção</span><span class="pips">${pips}</span></div>`;
+    cards.appendChild(c);
+  });
+
+  // ---- scroll reveal ----
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
